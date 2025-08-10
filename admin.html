@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — India Shoes</title>
+  <style>
+    *{box-sizing:border-box;font-family:Inter,system-ui,Roboto,Arial;}
+    body{margin:0;background:#f4f7fb;color:#111;}
+    .header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#071a2b;color:#fff;}
+    .container{padding:18px;max-width:1100px;margin:0 auto}
+    .card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 16px rgba(16,24,40,0.06);margin-bottom:12px;}
+    input,textarea{width:100%;padding:8px;border:1px solid #e6edf2;border-radius:6px;margin-top:6px;}
+    .btn{background:#071a2b;color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+    .dash{display:flex;gap:12px;margin-bottom:12px;}
+    .dash .box{background:linear-gradient(90deg,#fff,#f8fcff);padding:12px;border-radius:8px;flex:1;text-align:center;}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border:1px solid #eee;text-align:left}
+    img.thumb{width:80px;height:60px;object-fit:cover;border-radius:6px}
+    .small{font-size:13px;color:#6b7280}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div><strong>Admin Panel — India Shoes</strong></div>
+    <div><a href="index.html" style="color:#fff;text-decoration:none">Go to Shop</a></div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN -->
+    <div id="login-card" class="card">
+      <h3>Admin Login</h3>
+      <form id="admin-login-form">
+        <label>Username<input id="admin-username" required /></label>
+        <label>Password<input id="admin-password" type="password" required /></label>
+        <button class="btn" type="submit" style="margin-top:8px">Login</button>
+      </form>
+      <div id="login-msg" style="margin-top:8px;color:green" class="small"></div>
+    </div>
+
+    <!-- PANEL (hidden until login) -->
+    <div id="panel" style="display:none;">
+      <div class="dash">
+        <div class="box">Products<br/><strong id="prod-count">0</strong></div>
+        <div class="box">Orders<br/><strong id="order-count">0</strong></div>
+        <div class="box"><button id="logout-btn" class="btn">Logout</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Add Product</h3>
+        <form id="product-form">
+          <label>Name<input name="name" required /></label>
+          <label>Price<input name="price" type="number" required /></label>
+          <label>Description<textarea name="description"></textarea></label>
+          <label>Image (choose from device)<input id="product-image" type="file" accept="image/*" /></label>
+          <div id="image-preview" style="margin-top:8px"></div>
+          <button class="btn" type="submit" style="margin-top:8px">Add Product</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Existing Products</h3>
+        <div id="product-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Orders</h3>
+        <div id="orders-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Prefill username for convenience (optional)
+    document.getElementById('admin-username').value = 'lukeshwar sahu';
+  </script>
+</body>
+</html>
